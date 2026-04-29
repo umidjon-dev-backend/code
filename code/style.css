@@ -1,0 +1,1213 @@
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: sans-serif;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
+html {
+    font-size: 10px;
+}
+
+html body {
+    margin: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6.4rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 0.4rem black;
+    background-color: rgba(26, 65, 240, 0.9176470588);
+    z-index: 10000;
+}
+
+.header .main-png {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url(https://cdn3d.iconscout.com/3d/free/thumb/free-visual-studio-code-3d-icon-png-download-7578027.png);
+    width: 6rem;
+    height: 100%;
+    margin: 0 2rem;
+}
+
+.header .desctop-header-btns-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 2rem;
+}
+
+.header .desctop-header-btns-container .mobile-nav-open-btn {
+    display: none;
+    padding: 0.6rem 1rem;
+    font-size: 2.5rem;
+    border: none;
+    color: snow;
+    cursor: pointer;
+    border-radius: 1rem;
+    background-color: rgba(2, 48, 254, 0);
+    transition: all 0.2s ease-in-out;
+}
+
+.header .desctop-header-btns-container .mobile-nav-open-btn:hover {
+    background-color: rgb(35, 65, 201);
+}
+
+.header .desctop-header-btns-container .contact-btn-desktop {
+    display: flex;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    color: rgb(35, 65, 201);
+    cursor: pointer;
+    border-radius: 1rem;
+    background-color: rgb(255, 255, 255);
+    transition: all 0.2s ease-in-out;
+}
+
+.header .desctop-header-btns-container .contact-btn-desktop:hover {
+    background-color: rgba(255, 255, 255, 0.857);
+}
+
+.header .desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 5rem;
+    height: 100%;
+}
+
+.header .desktop-nav a {
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: all 0.2s ease-in-out;
+    color: snow;
+    font-weight: bold;
+    height: 100%;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.header .desktop-nav a:hover {
+    color: rgb(204, 204, 204);
+    background-color: rgb(35, 65, 201);
+    border-bottom: 0.2rem solid rgba(251, 251, 251, 0.856);
+}
+
+.header .desktop-nav .yana-desktop {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    color: snow;
+    font-weight: bold;
+}
+
+.header .desktop-nav .yana-desktop .koproq-btn {
+    cursor: pointer;
+    padding: 1rem;
+    border-radius: 1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.header .desktop-nav .yana-desktop .koproq-btn:hover {
+    background-color: rgb(35, 65, 201);
+}
+
+.header .desktop-nav .yana-desktop .koproq-btn .koproq-btn-toggle {
+    transition: all 0.2s ease-in-out;
+    transform: rotate(180deg);
+    display: inline-block;
+}
+
+.header .desktop-nav .yana-desktop .koproq-btn .koproq-btn-toggle.active {
+    transform: rotate(360deg);
+}
+
+.header .desktop-nav .yana-desktop .desktop-Additional-container {
+    display: none;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    position: absolute;
+    padding: 1rem 0;
+    gap: 1rem;
+    background-color: snow;
+    width: 15rem;
+    border-radius: 2rem;
+    top: 6rem;
+}
+
+.header .desktop-nav .yana-desktop .desktop-Additional-container.active {
+    display: grid !important;
+}
+
+.header .desktop-nav .yana-desktop .desktop-Additional-container .desktop-additional-item {
+    color: rgb(124, 124, 124);
+    cursor: pointer;
+    padding: 1rem 2rem;
+}
+
+.header .desktop-nav .yana-desktop .desktop-Additional-container .desktop-additional-item:hover {
+    color: rgb(105, 143, 255);
+    background-color: rgba(105, 143, 255, 0.211);
+}
+
+@media (max-width: 1050px) {
+    .desktop-nav {
+        display: none !important;
+    }
+
+    .mobile-nav-open-btn {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .contact-btn-desktop {
+        display: none !important;
+    }
+}
+
+.mobie-nav-container {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: -200vw;
+    z-index: 100000;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 98, 255, 0.135);
+    backdrop-filter: blur(1rem);
+    transition: all 0.5s ease-in-out;
+}
+
+.mobie-nav-container.active {
+    display: flex;
+    left: 0;
+}
+
+.mobile-nav {
+    transition: all 0.5s ease-in-out;
+    width: 35vw;
+    background-color: rgba(0, 98, 255, 0.559);
+    z-index: 1000000;
+    height: 100%;
+    position: fixed;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 8fr 1fr;
+    top: 0;
+    left: -200vw;
+}
+
+.mobile-nav.active {
+    display: grid;
+    left: 0;
+}
+
+.mobile-nav .escape-nav-container {
+    padding: 1.5rem;
+    border-bottom: 0.1rem solid black;
+    display: grid;
+    grid-template-columns: 8fr 2fr;
+    gap: 1.5rem;
+}
+
+.mobile-nav .escape-nav-container .main-png {
+    border-radius: 2rem;
+    background-image: url(https://cdn3d.iconscout.com/3d/free/thumb/free-visual-studio-code-3d-icon-png-download-7578027.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 30%;
+    height: 100%;
+    margin: 0 2rem;
+}
+
+.mobile-nav .escape-nav-container .escape-nav-btn {
+    color: rgb(227, 226, 226);
+    font-size: 2rem;
+    background-color: rgba(0, 98, 255, 0);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.mobile-nav .escape-nav-container .escape-nav-btn:hover {
+    color: rgb(255, 255, 255);
+}
+
+.mobile-nav .menu-container {
+    overflow: scroll;
+    display: flex;
+    padding: 2rem;
+    gap: 2rem;
+    flex-direction: column;
+}
+
+.mobile-nav .menu-container span {
+    font-size: 1.5rem;
+    color: rgba(0, 34, 255, 0.938);
+    margin-top: 3rem;
+}
+
+.mobile-nav .menu-container a {
+    text-decoration: none;
+    font-size: 2rem;
+    padding: 1rem 2rem;
+    width: 100%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    color: rgb(255, 255, 255);
+    cursor: pointer;
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0);
+    transition: all 0.2s ease-in-out;
+}
+
+.mobile-nav .menu-container a:hover {
+    background-color: rgba(0, 81, 255, 0.857);
+}
+
+.mobile-nav .contact-btn-container {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    border-top: 0.1rem solid black;
+}
+
+.mobile-nav .contact-btn-container button {
+    padding: 1rem 2rem;
+    text-align: center;
+    width: 80%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    color: rgb(35, 65, 201);
+    cursor: pointer;
+    border-radius: 1rem;
+    background-color: rgb(255, 255, 255);
+    transition: all 0.2s ease-in-out;
+}
+
+.mobile-nav .contact-btn-container button:hover {
+    background-color: rgba(255, 255, 255, 0.857);
+}
+
+@media (max-width: 750px) {
+    .mobile-nav {
+        width: 60vw;
+    }
+
+    .mobile-nav .menu-container a {
+        font-size: 2rem !important;
+    }
+}
+
+@media (max-width: 450px) {
+    .mobile-nav {
+        width: 75vw;
+    }
+}
+
+.scrollToTop {
+    display: none;
+    position: fixed;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background-color: rgb(0, 89, 255);
+    border: none;
+    transition: all 0.3s ease-in-out;
+    color: snow;
+}
+
+.scrollToTop:hover {
+    background-color: rgb(64, 131, 255);
+}
+
+.main {
+    margin: 8rem auto;
+    width: 80%;
+    font-size: 4rem;
+}
+
+.main .asosiy .asosiy-rasm-container {
+    height: 60vh;
+    width: 100%;
+    display: flex;
+    gap: 5rem;
+}
+
+.main .asosiy .asosiy-rasm-container .asosiy-rasm {
+    height: 100%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 3rem;
+    width: 60%;
+    box-shadow: 0 1rem 2rem black;
+}
+
+.main .asosiy .asosiy-rasm-container .asosiy-tugma-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 2.5rem;
+    width: 40%;
+    justify-content: space-between;
+}
+
+.main .asosiy .asosiy-rasm-container .asosiy-tugma-container .asosiy-tugma {
+    height: 10%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 1rem;
+    border: 0.5rem solid rgb(0, 64, 255);
+    width: 100%;
+    transition: all 0.2s ease-in-out;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: rgb(0, 64, 255);
+}
+
+.main .asosiy .asosiy-rasm-container .asosiy-tugma-container .asosiy-tugma:hover {
+    background-color: rgb(0, 64, 255);
+    color: rgb(255, 255, 255);
+}
+
+.main .asosiy .asosiy-rasm-container .asosiy-tugma-container .asosiy-description {
+    font-size: 2rem;
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+    border-bottom: 0.01rem solid rgba(195, 195, 195, 0.597);
+    padding: 1rem;
+}
+
+.main .asosiy .asosiy-rasm-container .asosiy-tugma-container .asosiy-description span {
+    color: rgb(0, 64, 255);
+    font-size: 3rem;
+    font-weight: bold;
+    border-radius: 2rem;
+}
+
+.main .asosiy .tarmoqlar {
+    margin: 2rem 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+}
+
+.main .asosiy .tarmoqlar .asosiy-description {
+    font-size: 2rem;
+    color: rgb(0, 0, 0);
+    border-bottom: 0.01rem solid rgba(195, 195, 195, 0.385);
+    font-weight: bold;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.main .asosiy .tarmoqlar .asosiy-description div span {
+    color: rgb(0, 64, 255);
+    font-size: 3rem;
+    font-weight: bold;
+    border-radius: 2rem;
+}
+
+.main .asosiy .tarmoqlar .asosiy-description button {
+    background-color: rgb(255, 255, 255);
+    border-radius: 1rem;
+    border: 0.2rem solid rgb(0, 64, 255);
+    width: 20%;
+    transition: all 0.3s ease-in-out;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: rgb(0, 64, 255);
+}
+
+.main .asosiy .tarmoqlar .asosiy-description button:hover {
+    background-color: rgb(0, 64, 255);
+    color: rgb(255, 255, 255);
+}
+
+.haqida-btn {
+    width: 100%;
+    background-color: rgb(0, 115, 255);
+    color: snow;
+    border: none;
+    border-radius: 1rem;
+    padding: 2rem 1rem;
+    font-size: 2rem;
+    transition: all 0.3s ease;
+}
+
+.haqida-btn:hover {
+    background-color: rgba(0, 115, 255, 0.625);
+}
+
+@media (max-width: 1000px) {
+    .asosiy-rasm-container {
+        flex-direction: column;
+    }
+
+    .asosiy-rasm-container .asosiy-rasm {
+        width: 100% !important;
+    }
+
+    .asosiy-rasm-container .asosiy-tugma-container {
+        width: 100% !important;
+        height: 20vh !important;
+    }
+
+    .asosiy-rasm-container .asosiy-tugma-container .asosiy-tugma {
+        height: 100% !important;
+    }
+
+    .tarmoqlar {
+        margin: 5rem 0 !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    .tarmoqlar button {
+        width: 25vw !important;
+    }
+}
+
+.footer {
+    width: 100%;
+    background-color: #2f86d3;
+    font-family: "Arial", sans-serif;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer .main-footer {
+    width: 100%;
+    max-width: 1200px;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    align-items: start;
+}
+
+.footer .main-footer .footer-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer .main-footer .footer-head .main-png {
+    width: 180px;
+    height: 60px;
+    background-image: url(https://cdn3d.iconscout.com/3d/free/thumb/free-visual-studio-code-3d-icon-png-download-7578027.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left;
+}
+
+.footer .main-footer .footer-head p {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 400px;
+    opacity: 0.9;
+}
+
+.footer .main-footer .footer-head .social-media-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.footer .main-footer .footer-head .social-media-icons a {
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.footer .main-footer .footer-head .social-media-icons a:hover {
+    transform: translateY(-3px);
+}
+
+.footer .main-footer .footer-head .social-media-icons .social-media-insta {
+    background-image: url(https://freesvg.org/img/new-instagram-logo-glyph.png);
+}
+
+.footer .main-footer .footer-head .social-media-icons .social-media-tele {
+    background-image: url(https://www.svgrepo.com/show/447799/social-telegram.svg);
+}
+
+.footer .main-footer .footer-head .social-media-icons .social-media-facebook {
+    background-image: url(https://www.svgrepo.com/show/494341/facebook.svg);
+}
+
+.footer .main-footer .footer-head .social-media-icons .social-media-youtobe {
+    background-image: url(https://www.iconpacks.net/icons/1/free-youtube-icon-123-thumb.png);
+}
+
+.footer .main-footer .footer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.footer .main-footer .footer-body h1 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.footer .main-footer .footer-body div {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 400px;
+}
+
+.footer .main-footer .footer-body div input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    color: white;
+    outline: none;
+    width: 100%;
+}
+
+.footer .main-footer .footer-body div input::-moz-placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer .main-footer .footer-body div input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer .main-footer .footer-body div button {
+    background: #ffffff;
+    color: #2f86d3;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.footer .main-footer .footer-body div button:hover {
+    background: #f0f0f0;
+}
+
+.footer .main-footer .footer-body p {
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.footer .footer-footer {
+    width: 100%;
+    background-color: #1c45b7;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 600px) {
+    .footer .main-footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer .main-footer .footer-head,
+    .footer .main-footer .footer-body {
+        align-items: center;
+    }
+
+    .footer .main-footer .footer-head .main-png,
+    .footer .main-footer .footer-body .main-png {
+        background-position: center;
+    }
+
+    .footer .main-footer .footer-head div,
+    .footer .main-footer .footer-body div {
+        width: 100%;
+    }
+}
+
+.boglanish {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+}
+
+.boglanish-container {
+    padding: 5rem 1.5rem;
+    width: 100%;
+    max-width: 110rem;
+}
+
+.boglanish-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.boglanish-section {
+    background-color: rgba(0, 98, 255, 0.6549019608);
+    color: white;
+    padding: 40px;
+    backdrop-filter: blur(2rem);
+    flex: 1;
+}
+
+.boglanish-section h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.boglanish-section .boglanish-name {
+    margin-top: 50px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.form-section {
+    padding: 40px;
+    flex: 1.5;
+}
+
+.form-section .input-guruh {
+    margin-bottom: 20px;
+}
+
+.form-section label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-section .input-oyna {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 110, 255, 0.1450980392);
+    padding: 12px 15px;
+    border-radius: 12px;
+    color: #0e8cf9;
+}
+
+.form-section .input-oyna i {
+    margin-right: 10px;
+}
+
+.form-section .input-oyna input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 15px;
+}
+
+.form-section .phone-input .tel {
+    font-weight: bold;
+    border-right: 1px solid #ccc;
+    padding-right: 10px;
+    margin-right: 10px;
+    font-size: 1.5rem;
+    color: black;
+}
+
+.form-section textarea {
+    width: 100%;
+    height: 120px;
+    background: rgba(0, 110, 255, 0.1450980392);
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    outline: none;
+    resize: none;
+}
+
+.form-section .submit-btn {
+    width: 100%;
+    background: #0080ff;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-section .submit-btn:hover {
+    background: #0015ff;
+}
+
+@media (min-width: 992px) {
+    .navbar .menu {
+        display: flex;
+    }
+
+    .boglanish-card {
+        flex-direction: row;
+        min-height: 600px;
+    }
+
+    .boglanish-section {
+        max-width: 400px;
+    }
+}
+
+.error {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+}
+
+.error .error-img-container {
+    position: relative;
+}
+
+.error .error-img-container .error-png {
+    background-image: url(https://cdni.iconscout.com/illustration/premium/thumb/505-error-illustration-svg-download-png-6588415.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 70rem;
+    height: 30rem;
+}
+
+.error .error-img-container .error-img-on-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    transform: translate(-50%, -50%);
+}
+
+.error .error-img-container .error-img-on-container .error-img-on {
+    background-color: #0015ff;
+    height: 8rem;
+    width: 8rem;
+    color: snow;
+    border-radius: 2rem;
+    transition: all 0.2s ease-in-out;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+}
+
+.error .error-img-container .error-img-on-container .error-img-on:hover {
+    transform: rotate(20deg);
+}
+
+.error .error-description {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    gap: 2rem;
+}
+
+.error .error-description h1 {
+    font-size: 3rem;
+    color: #0066ff;
+}
+
+.error .error-description .error-window-bottom {
+    width: 30%;
+    height: 1rem;
+    background-color: #0055ff;
+    border-radius: 2rem;
+}
+
+.error .error-description button {
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    font-size: 2rem;
+    width: 90%;
+    color: snow;
+    background-color: #0062ff;
+}
+
+.error .error-description .error-btn-esc {
+    border-bottom: 0.2rem solid #0062ff;
+    background-color: #ffffff;
+    color: #0062ff;
+    width: auto;
+    margin-bottom: 5rem;
+}
+
+.error li {
+    color: #0062ff;
+    font-size: 2rem;
+}
+
+@media (max-width: 1000px) {
+    .error-png {
+        width: 40rem !important;
+        height: 18rem !important;
+    }
+
+    .error-img-on {
+        width: 4rem !important;
+        height: 4rem !important;
+        font-size: 2rem;
+        padding: 1rem;
+        border-radius: 1rem !important;
+    }
+}
+
+@media (max-width: 450px) {
+    .error-png {
+        width: 30rem !important;
+        height: 14rem !important;
+    }
+}
+
+.haqida-main-blog {
+    color: snow;
+    overflow: hidden;
+    min-height: 20rem;
+    width: 100%;
+    background-color: #0062ff;
+    border-radius: 2rem;
+    padding: 2rem;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    position: relative;
+}
+
+.haqida-main-blog .romb-container {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.haqida-main-blog .romb-container .romb {
+    height: 25vw;
+    width: 25vw;
+    max-height: 25rem;
+    max-width: 25rem;
+    min-height: 10rem;
+    min-width: 10rem;
+    background-color: rgba(0, 119, 255, 0.924);
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 2rem;
+    z-index: 1;
+}
+
+.haqida-main-blog .dumaloq {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translate(-10%, 50%);
+    pointer-events: none;
+    height: 25vw;
+    width: 25vw;
+    max-height: 25rem;
+    max-width: 25rem;
+    min-height: 10rem;
+    min-width: 10rem;
+    background-color: rgba(0, 119, 255, 0.924);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.haqida-main-blog span,
+.haqida-main-blog h1,
+.haqida-main-blog p,
+.haqida-main-blog div:not(.romb-container) {
+    position: relative;
+    z-index: 2;
+}
+
+.haqida-main-blog h1 span {
+    color: rgba(190, 221, 255, 0.741);
+    font-family: "Courier New", Courier, monospace;
+}
+
+.additional-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    background-color: rgb(40, 144, 255);
+    color: rgba(235, 246, 255, 0.9176470588);
+    margin-top: 5rem;
+    padding: 3rem;
+    gap: 2rem;
+    border-radius: 2rem;
+}
+
+@media (max-width: 768px) {
+    .additional-cards {
+        padding: 2rem;
+        margin-top: 3rem;
+        border-radius: 1.5rem;
+    }
+}
+
+.additional-cards .additional-card {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 3rem;
+    padding: 3rem 2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease-in-out;
+}
+
+.additional-cards .additional-card:hover {
+    background-color: rgba(255, 255, 255, 0.392);
+    cursor: pointer;
+}
+
+.additional-cards .additional-card * {
+    margin: 0.8rem 0;
+    text-align: center;
+}
+
+.additional-cards .additional-card h1 {
+    font-size: 4rem;
+}
+
+@media (max-width: 480px) {
+    .additional-cards .additional-card h1 {
+        font-size: 3rem;
+    }
+}
+
+.additional-cards .additional-card p.none-discription {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.additional-cards .additional-card .chiziq {
+    width: 40%;
+    height: 4px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.additional-cards .additional-card p {
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.nimaga-biz-container {
+    margin: 8rem auto;
+    width: 100%;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+}
+
+.nimaga-biz-container h1 {
+    margin: 0;
+    font-size: 4.5rem;
+}
+
+@media (max-width: 480px) {
+    .nimaga-biz-container h1 {
+        font-size: 3rem;
+    }
+}
+
+.nimaga-biz-container div {
+    width: 20%;
+    height: 1rem;
+    background-color: rgba(0, 115, 255, 0.9);
+    border-radius: 2rem;
+}
+
+.main-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    background-color: rgba(0, 132, 255, 0);
+    margin-top: 5rem;
+    width: 90%;
+    margin: 0 auto;
+    padding: 3rem;
+    gap: 2rem;
+    border-radius: 2rem;
+}
+
+@media (max-width: 768px) {
+    .main-cards {
+        padding: 2rem;
+        margin-top: 3rem;
+        border-radius: 1.5rem;
+    }
+}
+
+.main-cards .main-card {
+    border: 0.3rem solid rgb(0, 98, 255);
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    color: rgb(0, 98, 255);
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 3rem;
+    opacity: 0.5;
+    padding: 3rem 2rem;
+    gap: 2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease-in-out;
+}
+
+.main-cards .main-card:hover {
+    background-color: rgba(255, 255, 255, 0.392);
+    cursor: pointer;
+}
+
+.main-cards .main-card * {
+    margin: 0.8rem 0;
+}
+
+.main-cards .main-card .main-card-img {
+    height: 4rem;
+    width: 4rem;
+    background-size: cover;
+    background-image: url(https://cdn3d.iconscout.com/3d/free/thumb/free-visual-studio-code-3d-icon-png-download-7578027.png);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@media (max-width: 480px) {
+    .main-cards .main-card .main-card-img {
+        font-size: 3rem;
+    }
+}
+
+.main-cards .main-card p.none-discription {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.main-cards .main-card .chiziq {
+    transition: all 0.4s ease-in-out;
+    width: 15%;
+    height: 4px;
+    background-color: rgba(112, 188, 255, 0.74);
+    border-radius: 10px;
+}
+
+.main-cards .main-card p {
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.boglanish-haqida-container {
+    width: 90%;
+    max-width: 1200px;
+    background-color: rgb(0, 110, 255);
+    border-radius: 2rem;
+    padding: 4rem 2rem;
+    margin: 5rem auto;
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+}
+
+.boglanish-haqida-container * {
+    margin: 0;
+    color: #ffffff;
+    text-align: center;
+}
+
+.boglanish-haqida-container h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.boglanish-haqida-container p {
+    font-size: 1.2rem;
+    max-width: 600px;
+}
+
+.boglanish-haqida-container button {
+    padding: 1.2rem 2.5rem;
+    width: -moz-fit-content;
+    width: fit-content;
+    min-width: 200px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    color: rgb(35, 65, 201);
+    cursor: pointer;
+    border-radius: 0.8rem;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+
+.boglanish-haqida-container button:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 480px) {
+    .boglanish-haqida-container button {
+        width: 100%;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 1024px) {
+
+    .additional-cards,
+    .main-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .additional-cards,
+    .main-cards {
+        grid-template-columns: 1fr;
+        margin-top: 2rem;
+    }
+
+    .boglanish-haqida-container {
+        padding: 3rem 1rem;
+    }
+}
