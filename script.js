@@ -99,36 +99,42 @@ const chiziq = document.querySelectorAll('.chiziq')
 
 card[0].addEventListener('pointerenter', () => {
     card[0].style.opacity = '1';
+    card[0].style.boxShadow = '0 0 2rem black'
     chiziq[3].style.width = '45%';
     chiziq[3].style.backgroundColor = 'rgb(0, 136, 255)';
 });
 
 card[0].addEventListener('pointerleave', () => {
     card[0].style.opacity = '0.5';
+    card[0].style.boxShadow = '0 0 2rem white'
     chiziq[3].style.width = '15%';
     chiziq[3].style.backgroundColor = 'rgba(0, 136, 255, 0.74)';
 });
 
 card[1].addEventListener('pointerenter', () => {
     card[1].style.opacity = '1';
+    card[1].style.boxShadow = '0 0 2rem black'
     chiziq[4].style.width = '45%';
     chiziq[4].style.backgroundColor = 'rgb(0, 136, 255)';
 });
 
 card[1].addEventListener('pointerleave', () => {
     card[1].style.opacity = '0.5';
+    card[1].style.boxShadow = '0 0 2rem white'
     chiziq[4].style.width = '15%';
     chiziq[4].style.backgroundColor = 'rgba(0, 136, 255, 0.74)';
 });
 
 card[2].addEventListener('pointerenter', () => {
     card[2].style.opacity = '1';
+    card[2].style.boxShadow = '0 0 2rem black'
     chiziq[5].style.width = '45%';
     chiziq[5].style.backgroundColor = 'rgb(0, 136, 255)';
 });
 
 card[2].addEventListener('pointerleave', () => {
     card[2].style.opacity = '0.5';
+    card[2].style.boxShadow = '0 0 2rem white'
     chiziq[5].style.width = '15%';
     chiziq[5].style.backgroundColor = 'rgba(0, 136, 255, 0.74)';
 });
@@ -148,3 +154,5 @@ scrollBtn.addEventListener("click", () => {
         top: 0
     });
 });
+
+document.getElementById('year').textContent = new Date().getFullYear();

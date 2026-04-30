@@ -1211,3 +1211,11 @@ html body {
         padding: 3rem 1rem;
     }
 }
+
+button {
+    cursor: pointer;
+}
+
+.main-png {
+    cursor: pointer;
+}
